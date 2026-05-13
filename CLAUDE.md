@@ -3,6 +3,13 @@
 ## 概述
 H5 移动端论文翻译工具——上传 PDF 论文，自动提取文本并翻译为中文，提供适合手机阅读的排版。
 
+## GitHub
+- 仓库: https://github.com/Oldcircle/paper-tl (public)
+- 默认分支: main
+- 本地路径与仓库根目录一一对应
+- 推送方式: `git push origin main`（remote `origin` 已配置为 SSH）
+- 首次发布: 2026-05-13，Phase 4 MVP 完成 + Safari ReadableStream polyfill
+
 ## 技术栈
 - 语言: TypeScript
 - 框架: React 19 + Vite
