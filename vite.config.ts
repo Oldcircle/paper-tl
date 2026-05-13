@@ -5,6 +5,9 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  optimizeDeps: {
+    exclude: ['pdfjs-dist'],
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/setupTests.ts'],
