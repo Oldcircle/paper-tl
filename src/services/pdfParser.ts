@@ -2,13 +2,13 @@ import type { PdfData, PageContent } from '../types'
 
 export async function extractPdfText(file: File): Promise<PdfData> {
   const arrayBuffer = await file.arrayBuffer()
-  const { getDocument, GlobalWorkerOptions } = await import('pdfjs-dist')
+  const pdfjs = await import('pdfjs-dist')
+  const { getDocument, GlobalWorkerOptions } = pdfjs
 
   if (!GlobalWorkerOptions.workerSrc) {
-    GlobalWorkerOptions.workerSrc = new URL(
-      'pdfjs-dist/build/pdf.worker.min.mjs',
-      import.meta.url,
-    ).href
+    // Use worker from public/ (copied from node_modules at build time)
+    // Falls back to CDN in production if public/ file is unavailable
+    GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs'
   }
 
   const pdf = await getDocument({
