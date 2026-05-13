@@ -6,6 +6,7 @@ import { loadConfig } from '../services/settings'
 import SettingsPanel from '../components/SettingsPanel'
 import TranslationView from '../components/TranslationView'
 import { useTranslation } from '../hooks/useTranslation'
+import { useTheme, useFontSize, FONT_SIZE_LABELS } from '../hooks/useTheme'
 
 export default function Reader() {
   const location = useLocation()
@@ -16,6 +17,8 @@ export default function Reader() {
   const [showSettings, setShowSettings] = useState(!config.apiKey)
   const { segments, progress, loading, error, startTranslation, abort, reset } =
     useTranslation(config)
+  const { theme, toggle: toggleTheme } = useTheme()
+  const { size, cycle: cycleFontSize } = useFontSize()
 
   if (!pdfData) {
     return (
@@ -30,7 +33,7 @@ export default function Reader() {
             </button>
             <h1 className="text-lg font-semibold">译文阅读</h1>
           </div>
-          <div className="text-text-secondary text-center py-20 text-sm">
+          <div className="text-text-secondary text-center py-20 text-sm reader-content">
             请先从首页上传 PDF
           </div>
         </div>
@@ -60,6 +63,29 @@ export default function Reader() {
           </button>
         </div>
 
+        {/* Reading toolbar */}
+        <div className="flex items-center justify-between mb-4 text-xs">
+          <span className="text-text-secondary">
+            共 {pdfData.totalPages} 页
+          </span>
+          <div className="flex items-center gap-1">
+            <button
+              onClick={cycleFontSize}
+              className="px-2 py-1 border border-border rounded-md hover:bg-surface"
+              title="字体大小"
+            >
+              Aa {FONT_SIZE_LABELS[size]}
+            </button>
+            <button
+              onClick={toggleTheme}
+              className="px-2 py-1 border border-border rounded-md hover:bg-surface"
+              title={theme === 'light' ? '切换夜间模式' : '切换日间模式'}
+            >
+              {theme === 'light' ? '🌙' : '☀'}
+            </button>
+          </div>
+        </div>
+
         {showSettings && (
           <div className="mb-4">
             <SettingsPanel
@@ -75,20 +101,18 @@ export default function Reader() {
         {/* Pre-translation: show original text + translate button */}
         {!hasStarted && (
           <>
-            <p className="text-xs text-text-secondary mb-4">
-              共 {pdfData.totalPages} 页 · 已提取文本
-            </p>
+            <p className="text-xs text-text-secondary mb-4">已提取文本</p>
 
             <div className="space-y-4 mb-6">
               {pdfData.pages.slice(0, 3).map((page) => (
                 <div
                   key={page.page}
-                  className="bg-white rounded-lg border border-border p-4"
+                  className="bg-surface rounded-lg border border-border p-4"
                 >
                   <p className="text-xs text-text-secondary mb-2">
                     第 {page.page} 页 {page.page === 3 && pdfData.totalPages > 3 ? '(预览)' : ''}
                   </p>
-                  <p className="text-sm leading-relaxed whitespace-pre-wrap text-text">
+                  <p className="reader-content whitespace-pre-wrap text-text">
                     {page.text.slice(0, 300)}
                     {page.text.length > 300 ? '...' : ''}
                     {!page.text && '(本页无可提取文本)'}

@@ -16,7 +16,7 @@ export default function TranslationView({ segments }: Props) {
         </p>
         <button
           onClick={() => setShowBilingual(!showBilingual)}
-          className="text-xs px-3 py-1 border border-border rounded-full"
+          className="text-xs px-3 py-1 border border-border rounded-full hover:bg-surface transition-colors"
         >
           {showBilingual ? '双语对照' : '仅译文'}
         </button>
@@ -26,7 +26,7 @@ export default function TranslationView({ segments }: Props) {
         {segments.map((seg, i) => (
           <div
             key={i}
-            className="bg-white rounded-lg border border-border p-4"
+            className="bg-surface rounded-lg border border-border p-4"
           >
             {showBilingual && (
               <p className="text-xs text-text-secondary mb-2 leading-relaxed whitespace-pre-wrap">
@@ -34,8 +34,8 @@ export default function TranslationView({ segments }: Props) {
                 {seg.original.length > 300 ? '...' : ''}
               </p>
             )}
-            <p className={`text-sm leading-relaxed whitespace-pre-wrap ${
-              showBilingual ? 'border-t border-gray-100 pt-2' : ''
+            <p className={`reader-content whitespace-pre-wrap text-text ${
+              showBilingual ? 'border-t border-border pt-2' : ''
             }`}>
               {seg.translated}
             </p>

@@ -17,8 +17,37 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background 0.2s, color 0.2s;
 }
 
 #root {
   min-height: 100dvh;
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-text: #e2e8f0;
+  --color-text-secondary: #94a3b8;
+  --color-border: #334155;
+}
+
+/* Font size */
+[data-font-size="sm"] {
+  --reader-font-size: 13px;
+  --reader-line-height: 1.6;
+}
+[data-font-size="md"] {
+  --reader-font-size: 15px;
+  --reader-line-height: 1.7;
+}
+[data-font-size="lg"] {
+  --reader-font-size: 17px;
+  --reader-line-height: 1.8;
+}
+
+.reader-content {
+  font-size: var(--reader-font-size, 15px);
+  line-height: var(--reader-line-height, 1.7);
 }
